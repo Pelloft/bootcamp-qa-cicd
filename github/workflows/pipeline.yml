@@ -1,0 +1,35 @@
+
+# Nombre del pipeline — aparece en la pestaña Actions de GitHub
+name: Pipeline QA - Pruebas automatizadas
+
+# Cuándo se ejecuta este pipeline
+on:
+  push:                        # Al hacer push a cualquier rama
+    branches: [ main ]
+  pull_request:                # Al abrir un Pull Request hacia main
+    branches: [ main ]
+
+# Trabajos que ejecuta el pipeline
+jobs:
+  pruebas:
+    name: Ejecutar pruebas con pytest
+    runs-on: ubuntu-latest     # Usa una máquina virtual Linux en la nube
+
+    steps:
+      # Paso 1: Descarga el código del repositorio
+      - name: Obtener código
+        uses: actions/checkout@v4
+
+      # Paso 2: Instala Python 3.11
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.7'
+
+      # Paso 3: Instala las dependencias del proyecto
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      # Paso 4: Ejecuta todas las pruebas y genera reporte
+      - name: Ejecutar pruebas
+        run: pytest tests/ -v --tb=short
